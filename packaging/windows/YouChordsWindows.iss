@@ -1,4 +1,4 @@
-#define AppVersion "2.3.0"
+#define AppVersion "2.3.1"
 #define PayloadDir GetEnv("YOUCHORDS_WINDOWS_PAYLOAD")
 
 [Setup]
