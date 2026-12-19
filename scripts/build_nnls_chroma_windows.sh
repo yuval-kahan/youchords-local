@@ -17,7 +17,7 @@ git clone --quiet https://github.com/c4dm/nnls-chroma.git "$WORK/nnls-chroma"
 git -C "$WORK/nnls-chroma" checkout --quiet "$NNLS_COMMIT"
 
 cd "$WORK"
-INC="-I$WORK/vamp-plugin-sdk -I$WORK/nnls-chroma -I/mingw64/include"
+INC="-I$WORK/vamp-plugin-sdk -I$WORK/nnls-chroma -I${MINGW_PREFIX:-/ucrt64}/include"
 FLAGS="-O2 -DNDEBUG -ffast-math"
 
 cat > nnls-chroma.def <<'EOF'

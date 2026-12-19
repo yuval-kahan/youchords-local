@@ -35,12 +35,12 @@ jobs:
       - name: Install the x64 MinGW toolchain
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-boost
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-boost
 
       - name: Build the official 64-bit Chordino Vamp plugin
         shell: msys2 {0}
@@ -138,8 +138,13 @@ jobs:
           $data = Join-Path $env:LOCALAPPDATA 'YouChordsLocal'
           $python = Join-Path $app 'venv\Scripts\python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
-            $installLog = Join-Path $data 'install-runtime.log'
-            if (Test-Path -LiteralPath $installLog -PathType Leaf) { Get-Content -LiteralPath $installLog -Tail 100 }
+            $installLogs = @(
+              (Join-Path $data 'logs\install-runtime.log'),
+              (Join-Path $data 'install-runtime.log')
+            )
+            foreach ($installLog in $installLogs) {
+              if (Test-Path -LiteralPath $installLog -PathType Leaf) { Get-Content -LiteralPath $installLog -Tail 100 }
+            }
             throw 'The EXE did not finish installing its private Python runtime.'
           }
           $launcher = Join-Path $app 'scripts\start_windows.ps1'
