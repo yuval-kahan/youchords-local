@@ -27,7 +27,12 @@ from flask import Flask, Response, jsonify, request, send_file, stream_with_cont
 from requests_toolbelt.multipart.encoder import MultipartEncoder
 
 import main as chord_engine
-from device_runtime import inspect_torch_cuda, resolve_compute_device
+from device_runtime import (
+    build_utf8_subprocess_env,
+    inspect_torch_cuda,
+    resolve_compute_device,
+    resolve_python_executable,
+)
 from yt_dlp_updates import YtDlpUpdateManager, yt_dlp_command
 
 
@@ -810,6 +815,7 @@ def _run_command(job_id: str, command: list[str], log_path: Path) -> None:
         process = subprocess.Popen(
             command,
             cwd=str(APP_DIR),
+            env=build_utf8_subprocess_env(),
             stdin=subprocess.DEVNULL,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
@@ -841,6 +847,7 @@ def _run_subflow_command(job_id: str, command: list[str], log_path: Path) -> Non
         process = subprocess.Popen(
             command,
             cwd=str(APP_DIR),
+            env=build_utf8_subprocess_env(),
             stdin=subprocess.DEVNULL,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
@@ -872,6 +879,7 @@ def _run_separation_command(job_id: str, command: list[str], log_path: Path) -> 
         process = subprocess.Popen(
             command,
             cwd=str(APP_DIR),
+            env=build_utf8_subprocess_env(),
             stdin=subprocess.DEVNULL,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
@@ -928,6 +936,7 @@ def _run_transcription_command(job_id: str, command: list[str], log_path: Path) 
         process = subprocess.Popen(
             command,
             cwd=str(APP_DIR),
+            env=build_utf8_subprocess_env(),
             stdin=subprocess.DEVNULL,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
@@ -1392,7 +1401,7 @@ def _submit_separation_job(job_id: str) -> None:
     log_path = work_dir / "demucs.log"
     try:
         audio_path = _download_separation_audio(job_id, video_id, work_dir)
-        python_bin = os.environ.get("YOUCHORDS_DEMUCS_PYTHON", "python")
+        python_bin = resolve_python_executable(os.environ.get("YOUCHORDS_DEMUCS_PYTHON"))
         stem_paths: dict[str, str] = {}
 
         if _is_melband_model(str(model)):

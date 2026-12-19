@@ -1,8 +1,10 @@
-"""Detect whether this processor can use an NVIDIA CUDA device."""
+"""Detect compute devices and prepare reliable subprocess runtime settings."""
 
 from __future__ import annotations
 
-from typing import Any
+import os
+import sys
+from typing import Any, Mapping
 
 
 def resolve_compute_device(requested: str | None, cuda_available: bool) -> str:
@@ -13,6 +15,26 @@ def resolve_compute_device(requested: str | None, cuda_available: bool) -> str:
     if choice in {"", "auto", "cuda", "gpu"} and cuda_available:
         return "cuda"
     return "cpu"
+
+
+def resolve_python_executable(
+    configured: str | None = None,
+    current_executable: str | None = None,
+) -> str:
+    """Resolve the Python interpreter for child workers, defaulting to the active venv."""
+    candidate = str(configured or "").strip()
+    if candidate:
+        return candidate
+    active = str(current_executable if current_executable is not None else sys.executable).strip()
+    return active or "python"
+
+
+def build_utf8_subprocess_env(base_env: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Return a subprocess environment with UTF-8 stdio enforced (prevents cp1252 crashes)."""
+    env = dict(os.environ if base_env is None else base_env)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+    return env
 
 
 def inspect_torch_cuda(torch_module: Any | None = None) -> dict[str, Any]:

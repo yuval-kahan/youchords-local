@@ -46,5 +46,6 @@ Name: "{userstartup}\YouChords Local Windows"; Filename: "{app}\scripts\start_wi
 Type: files; Name: "{userstartup}\YouChords Local Windows.lnk"; Tasks: not autostart
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install_windows_runtime.ps1"" -AppRoot ""{app}"" -DataRoot ""{localappdata}\YouChordsLocal"""; StatusMsg: "Installing the local Python and AI processing runtime. This may take a while..."; Flags: waituntilterminated
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install_windows_runtime.ps1"" -AppRoot ""{app}"" -DataRoot ""{localappdata}\YouChordsLocal"" -PauseOnError"; StatusMsg: "Installing the local Python and AI processing runtime. This may take a while..."; Flags: waituntilterminated; Check: not WizardSilent
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install_windows_runtime.ps1"" -AppRoot ""{app}"" -DataRoot ""{localappdata}\YouChordsLocal"""; StatusMsg: "Installing the local Python and AI processing runtime. This may take a while..."; Flags: waituntilterminated runhidden; Check: WizardSilent
 Filename: "{sys}\wscript.exe"; Parameters: """{app}\scripts\start_windows.vbs"""; Description: "Start the YouChords Windows processor now"; Flags: postinstall nowait skipifsilent

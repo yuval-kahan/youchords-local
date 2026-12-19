@@ -34,6 +34,7 @@ $env:YOUCHORDS_SONIC_ANNOTATOR_BIN = Join-Path $SonicRoot 'sonic-annotator.exe'
 $env:YOUCHORDS_SONIC_ANNOTATOR_LIB = $SonicRoot
 $env:YOUCHORDS_VAMP_PATH = $VampRoot
 $env:YOUCHORDS_REGULAR_ENGINE = 'madmom'
+$env:YOUCHORDS_DEMUCS_PYTHON = $Python
 $env:YOUCHORDS_DEMUCS_MODEL = 'htdemucs_6s'
 $env:YOUCHORDS_DEMUCS_DEVICE = 'auto'
 $env:YOUCHORDS_VOCAL_MUSIC_MODEL = 'melband-roformer-kim-vocals'
@@ -45,6 +46,8 @@ $env:YOUCHORDS_WHISPER_ENGINE = 'whisperx'
 $env:YOUCHORDS_WHISPERX_BATCH_SIZE = '8'
 $env:SUBFLOW_API_BASE = 'http://127.0.0.1:18000'
 $env:HF_HOME = Join-Path $DataRoot 'models\huggingface'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
 $env:PATH = @(
   $NodeRoot,
   (Split-Path -Parent $ffmpeg),
